@@ -47,4 +47,17 @@ public class UserMapper {
     public List<User> selectAll(){
         return FAKE_USERS;
     }
+
+    /**
+     * 根据 id 查询单个用户
+     * @return 找到返回 User，找不到返回 null
+     */
+    public User selectById(Long id){
+        for(User u : FAKE_USERS){
+            if(u.getId().equals(id)){
+                return u;
+            }
+        }
+        return null;
+    }
 }
