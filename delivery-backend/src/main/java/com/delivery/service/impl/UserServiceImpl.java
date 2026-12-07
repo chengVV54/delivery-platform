@@ -6,7 +6,8 @@ import com.delivery.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.delivery.common.exception.BusinessException;
-
+import java.time.LocalDateTime;
+import com.delivery.dto.UserCreateRequest;
 import java.util.List;
 
 /**
@@ -35,5 +36,15 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException(404, "用户不存在");
         }
         return user;
+    }
+
+    @Override
+    public User createUser(UserCreateRequest request){
+        User user = new User();
+        user.setUsername(request.getUsername());
+        user.setPhone(request.getPhone());
+        user.setCreateTime(LocalDateTime.now());
+
+        return userMapper.insert(user);
     }
 }

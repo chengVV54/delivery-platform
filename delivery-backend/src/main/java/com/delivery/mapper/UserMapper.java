@@ -60,4 +60,14 @@ public class UserMapper {
         }
         return null;
     }
+
+    /**
+     * 新增用户（模拟数据库自增主键）
+     * @return 保存后的用户（带 id）
+     */
+    public User insert(User user){
+        user.setId((long)(FAKE_USERS.size() + 1));
+        FAKE_USERS.add(user);
+        return user;
+    }
 }

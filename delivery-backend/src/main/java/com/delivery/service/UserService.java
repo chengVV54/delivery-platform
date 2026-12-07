@@ -1,6 +1,7 @@
 package com.delivery.service;
 
 import com.delivery.entity.User;
+import com.delivery.dto.UserCreateRequest;
 
 import java.util.List;
 
@@ -22,4 +23,11 @@ public interface UserService {
      * @return 用户信息
      */
     User getUserById(Long id);
+
+    /**
+     * 新增用户
+     * @param request 新增参数（已通过 Controller 校验）
+     * @return 新增后的用户（含 id）
+     */
+    User createUser(UserCreateRequest request);
 }
